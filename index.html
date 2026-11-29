@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script>
+function h53(s,e){e=e||0;var h1=0xdeadbeef^e,h2=0x41c6ce57^e;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+var TK_HASH="750807597109384";
+try{var _v=localStorage.getItem("tugasku-ok")||sessionStorage.getItem("tugasku-ok");if(_v===TK_HASH)document.documentElement.classList.add("ok")}catch(e){}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TugasKu – Daftar Tugas Kuliah</title>
@@ -110,10 +115,44 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
 .cp p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
 .btns .dng{background:linear-gradient(120deg,#f03e5f,#d6336c);color:#fff;box-shadow:0 10px 20px -8px rgba(240,62,95,.6)}
 @media (min-width:900px){.wrap{max-width:980px;padding-top:28px}#list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.sw{margin-bottom:0}.empty{grid-column:1/-1}.fab{right:max(28px,calc(50% - 470px))}.panel{border-radius:28px;margin-bottom:6vh;max-width:560px}.sheet{align-items:center}}
+.task{cursor:pointer}
+.dp .dbadge{margin-bottom:8px}.dp h2{margin:0 0 12px;font-size:23px;line-height:1.25;word-break:break-word}
+.dd{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.65;color:var(--text);background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:6px}
+.dd.nil{color:var(--muted);font-style:italic}
+.dr{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+.dr:first-of-type{border-top:0}
+.dr b{width:84px;flex:none;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;padding-top:2px}
+.dr span{flex:1;min-width:0}
+.dp .btns{flex-wrap:wrap}.dp .btns button{flex:1 1 30%}.dp .btns .full{flex:1 1 100%}
+#lock{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(90deg,#1a1450,#4a2fe0,#b02fc4,#4a2fe0,#1a1450);background-size:300% 100%;animation:flow 14s linear infinite}
+html.ok #lock{display:none}
+.lk{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 24px 26px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.lk.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.lkico{font-size:42px;margin-bottom:8px;animation:bob 2.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
+.lk h1{margin:0;font-family:var(--hd);font-size:28px;font-weight:700;letter-spacing:-1px}
+.lk p{margin:6px 0 18px;color:var(--muted);font-size:13.5px}
+.pw{position:relative}
+.pw input{width:100%;padding:14px 48px 14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px;font-weight:600;letter-spacing:.5px;outline:0;transition:border-color .2s,box-shadow .2s}
+.pw input:focus{border-color:var(--a1);box-shadow:0 0 0 4px rgba(91,61,245,.14)}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:18px;cursor:pointer;padding:8px}
+.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin:14px 0 2px;cursor:pointer}
+.err{min-height:22px;color:var(--bad);font-size:13px;font-weight:600;margin:4px 0 6px}
+.lkbtn{width:100%;padding:14px;border:0;border-radius:16px;font-family:var(--hd);font-weight:600;font-size:16px;cursor:pointer;transition:transform .15s}.lkbtn:active{transform:scale(.97)}
+.grip{width:26px;flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:grab;touch-action:none;margin:-6px -2px -6px -8px;opacity:.5;transition:opacity .2s}
+.grip i{display:block;width:16px;height:2.5px;border-radius:2px;background:var(--muted)}
+.task:hover .grip,.grip:active{opacity:1}
+.sw.dragging{position:fixed;z-index:60;margin:0;box-shadow:0 26px 50px -12px rgba(60,40,160,.6);transform:scale(1.03) rotate(.6deg);transition:none;cursor:grabbing}
+.ph{border:2px dashed var(--a1);border-radius:22px;background:rgba(91,61,245,.07);margin-bottom:12px}
+.ordbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:12px}
+.ordbar[hidden]{display:none}
+.ordbar button{border:0;background:var(--line);color:var(--text);font:inherit;font-size:12px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer}
+@media (min-width:900px){.ph{margin-bottom:0}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="lock"><div class="lk" id="lkBox"><div class="lkico">🔒</div><h1>TugasKu</h1><p>Masukkan password untuk melanjutkan</p><div class="pw"><input id="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="pwEye" aria-label="Tampilkan password">👁️</button></div><label class="rem"><input type="checkbox" id="pwRem" checked> Ingat di perangkat ini</label><div class="err" id="pwErr"></div><button class="b1 lkbtn" id="lkGo" type="button">Masuk</button></div></div>
 <div class="wrap">
   <div class="hero">
     <div class="top"><div><h1>📚 TugasKu</h1><p id="date"></p></div><button class="icon" id="theme" aria-label="Ganti tema">🌓</button></div>
@@ -126,6 +165,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
   </div>
   <input class="search" id="q" placeholder="🔍 Cari tugas atau mata kuliah…">
   <div class="chips" id="chips"></div>
+  <div class="ordbar" id="ordBar" hidden><span>↕ Urutan manual aktif</span><button id="ordReset" type="button">Urutkan sesuai tenggat</button></div>
   <div id="list"></div>
 </div>
 <button class="fab" id="add" aria-label="Tambah tugas">＋</button>
@@ -142,15 +182,16 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
   <div class="btns"><button class="b2" id="cancel">Batal</button><button class="b1" id="save">Simpan</button></div>
 </div></div>
 <div class="sheet" id="cfm"><div class="panel cp"><h2>Hapus tugas ini?</h2><p id="cfmT"></p><div class="btns"><button class="b2" id="cfmNo">Batal</button><button class="dng" id="cfmYes">Ya, hapus</button></div></div></div>
+<div class="sheet" id="det"><div class="panel dp"><div id="dBody"></div><div class="btns"><button class="b1 full" id="dTg"></button><button class="b2" id="dEd">✏️ Ubah</button><button class="b2" id="dDel">🗑️ Hapus</button><button class="b2" id="dClose">Tutup</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
-var anim=true,seen=false,KEY="tugasku-v2",tasks=[],checks={},filter="all",editId=null,db=null,uid=null,cdoc=null,mode="🖥️ Mode lokal";
+var order=[],anim=true,seen=false,KEY="tugasku-v2",tasks=[],checks={},filter="all",editId=null,db=null,uid=null,cdoc=null,mode="🖥️ Mode lokal";
 var $=function(i){return document.getElementById(i)};
 var SEED={"tasks": [{"id": "u01", "course": "Hukum Acara Perdata", "title": "Latihan Membuat Surat Gugatan", "desc": "Perkara bebas. Ditulis tangan, dikumpulkan saat UTS.", "due": "2026-12-02T08:00", "prio": 2}, {"id": "u02", "course": "Metodologi Penelitian", "title": "Proposal Penelitian Hukum", "desc": "Membuat proposal dengan tema bebas tentang hukum. Dikumpulkan saat UTS.", "due": "2026-12-02T08:00", "prio": 2}, {"id": "u03", "course": "Hukum Asuransi", "title": "Makalah Hukum Asuransi", "desc": "Membuat makalah.", "due": "2026-12-14T23:00", "prio": 2}, {"id": "u04", "course": "Hukum Perbankan", "title": "Tugas Kelompok", "desc": "Tugas kelompok, dikumpulkan saat UTS.", "due": "2026-12-02T08:00", "prio": 2}, {"id": "u05", "course": "Hukum Perbankan", "title": "Perbedaan Bank Umum dan BPR", "desc": "Individu, tulis tangan di kertas folio. Bahas: dasar hukum, kepemilikan, kerja sama, modal, jenis layanan, syarat pendirian, prosedur pendirian.", "due": "2026-12-05T23:00", "prio": 2}, {"id": "u06", "course": "Hukum PTUN", "title": "Tugas Individu PTUN", "desc": "Tugas individu, dikumpulkan hari Senin.", "due": "2026-11-30T08:00", "prio": 2}, {"id": "u07", "course": "Hukum PTUN", "title": "Materi Pokok PTUN", "desc": "Tujuan pembentukan PTUN • Ruang lingkup PTUN • Perbedaan PTUN dengan hukum acara perdata • Eksistensi PTUN (UU No. 5/1986, UU No. 9/2004, UU No. 5/2009) • Unsur-unsur PTUN.", "due": "2026-12-02T08:00", "prio": 2}, {"id": "u08", "course": "Hukum Asuransi", "title": "UTS Hukum Asuransi", "desc": "Ujian ditulis.", "due": "2026-12-02T08:00", "prio": 1}, {"id": "u09", "course": "Hukum Acara Pidana", "title": "UTS Hukum Acara Pidana", "desc": "Ujian ditulis.", "due": "2026-12-02T08:00", "prio": 1}, {"id": "u10", "course": "Hukum Acara Perdata", "title": "Tugas Acara Perdata (UAS)", "desc": "Ditulis tangan, dikumpulkan saat UAS.", "due": "2026-12-21T08:00", "prio": 3}, {"id": "u11", "course": "Teori Perancangan UU", "title": "Tugas Teori Perancangan Undang-Undang", "desc": "Diketik, dikumpulkan dalam bentuk file.", "due": "2026-12-05T23:00", "prio": 2}, {"id": "u12", "course": "Hukum PTUN", "title": "Tugas Pengganti UTS PTUN", "desc": "Diketik.", "due": "2026-12-02T08:00", "prio": 2}, {"id": "u13", "course": "Hukum Acara Pidana", "title": "Membuat Surat Dakwaan", "desc": "Format Word, jenis dakwaan bebas. Paling lambat 24 November.", "due": "2026-11-24T23:59", "prio": 2}, {"id": "u14", "course": "Hukum Acara MK", "title": "Makalah Hukum Acara Mahkamah Konstitusi", "desc": "Minimal 10 halaman, spasi 1,5, tema hukum acara MK. Tenggat 2 minggu lagi.", "due": "2026-12-12T23:00", "prio": 1}, {"id": "u15", "course": "Hukum PTUN", "title": "Gugatan di PTUN", "desc": "1) Pengertian gugatan di PTUN • 2) Di mana gugatan diajukan • 3) Syarat yang menggugurkan gugatan • 4) Prosedur mengajukan gugatan • 5) Alat bukti: sebutkan dan jelaskan.", "due": "2026-12-07T08:00", "prio": 1}, {"id": "u16", "course": "Putusan Hakim", "title": "Tugas Putusan Hakim", "desc": "Diketik, dikumpulkan minggu depan.", "due": "2026-12-05T23:00", "prio": 1}, {"id": "u17", "course": "Hukum Waris", "title": "Tugas Hukum Waris", "desc": "Ditulis tangan, dikumpulkan minggu depan.", "due": "2026-12-05T23:00", "prio": 1}, {"id": "u18", "course": "Penyelesaian Sengketa di Luar Pengadilan", "title": "Makalah Penyelesaian Sengketa di Luar Pengadilan", "desc": "Makalah, dikumpulkan saat UAS.", "due": "2026-12-21T08:00", "prio": 3}], "checks": {"u01": true, "u02": true, "u04": true, "u05": true, "u06": true, "u07": true, "u08": true, "u09": true, "u11": true, "u12": true, "u13": true}};
-function loadLocal(){var r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!r)r=SEED;tasks=r.tasks||[];checks=r.checks||{}}
-function saveLocal(){if(db)return;try{localStorage.setItem(KEY,JSON.stringify({tasks:tasks,checks:checks}))}catch(e){}}
+function loadLocal(){var r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!r)r=SEED;tasks=r.tasks||[];checks=r.checks||{};order=r.order||[]}
+function saveLocal(){if(db)return;try{localStorage.setItem(KEY,JSON.stringify({tasks:tasks,checks:checks,order:order}))}catch(e){}}
 function pad(n){return String(n).padStart(2,"0")}
 function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())}
 function inDays(n,h){var d=new Date();d.setDate(d.getDate()+n);d.setHours(h,0,0,0);return iso(d)}
@@ -168,8 +209,9 @@ function rel(t){
 function fmt(s){var d=new Date(s);return d.toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})+", "+pad(d.getHours())+"."+pad(d.getMinutes())}
 function late(t){return !done(t)&&new Date(t.due)<new Date()}
 function render(){
+ if(dg)return;
  var tot=tasks.length,dn=tasks.filter(done).length,lt=tasks.filter(late).length,p=tot?Math.round(dn/tot*100):0;
- $("ring").style.setProperty("--p",p);$("pct").textContent=p+"%";
+ $("ring").style.setProperty("--p",p);$("ordBar").hidden=!order.length;$("pct").textContent=p+"%";
  $("sTotal").textContent=tot;$("sTodo").textContent=tot-dn;$("sLate").textContent=lt;
  var m=!tot?["Yuk mulai! 🚀","Tambahkan tugas pertama untuk kelas."]:p===100?["Luar biasa! 🎉","Semua tugasmu sudah beres. Waktunya istirahat!"]:lt?["Ada yang terlambat 😬",lt+" tugas butuh perhatianmu sekarang."]:p>=50?["Kamu hebat! 💪",(tot-dn)+" tugas lagi, tinggal sedikit."]:["Semangat! ✨",(tot-dn)+" tugas menunggumu."];
  $("msg").innerHTML="<b>"+m[0]+"</b>"+m[1];
@@ -179,12 +221,12 @@ function render(){
  var arr=tasks.filter(function(t){
   if(filter==="todo"&&done(t))return false;if(filter==="done"&&!done(t))return false;if(filter==="late"&&!late(t))return false;
   return !q||(t.title+t.course+t.desc).toLowerCase().indexOf(q)>-1;
- }).sort(function(a,b){return done(a)-done(b)||new Date(a.due)-new Date(b.due)});
+ });arr=sortTasks(arr);
  var openIds=Array.from(document.querySelectorAll(".task.open .ck")).map(function(x){return x.dataset.id});
  $("list").className=anim?"anim":"";anim=false;
  $("list").innerHTML=arr.length?arr.map(function(t,ix){
   var r=rel(t),pn=["","🔥 Tinggi","⚡ Sedang","🌿 Santai"][t.prio],pc=["","t","s","r"][t.prio],d=done(t);
-  return '<div class="sw"><button class="del" data-a="rm" data-id="'+esc(t.id)+'" aria-label="Hapus"><span>🗑️</span>Hapus</button><div class="task'+(d?" done":"")+'" style="--c:'+col(t.course)+';--i:'+ix+'"><button class="ck" data-a="tg" data-id="'+esc(t.id)+'" aria-label="Tandai selesai">'+(d?"✓":"")+'</button><div class="body"><span class="badge">'+esc(t.course)+'</span><h3>'+esc(t.title)+'</h3>'+(t.desc?'<p>'+esc(t.desc)+'</p>':"")+'<div class="meta"><span class="due '+r.cls+'">'+r.txt+'</span><span>📅 '+fmt(t.due)+'</span><span class="pr '+pc+'">'+pn+'</span></div></div><div class="act"><button data-a="ed" data-id="'+esc(t.id)+'" aria-label="Ubah">✏️</button><button data-a="rm" data-id="'+esc(t.id)+'" aria-label="Hapus">🗑️</button></div></div></div>';
+  return '<div class="sw"><button class="del" data-a="rm" data-id="'+esc(t.id)+'" aria-label="Hapus"><span>🗑️</span>Hapus</button><div class="task'+(d?" done":"")+'" style="--c:'+col(t.course)+';--i:'+ix+'"><div class="grip" data-id="'+esc(t.id)+'" title="Tahan dan geser untuk mengubah urutan"><i></i><i></i><i></i></div><button class="ck" data-a="tg" data-id="'+esc(t.id)+'" aria-label="Tandai selesai">'+(d?"✓":"")+'</button><div class="body"><span class="badge">'+esc(t.course)+'</span><h3>'+esc(t.title)+'</h3>'+(t.desc?'<p>'+esc(t.desc)+'</p>':"")+'<div class="meta"><span class="due '+r.cls+'">'+r.txt+'</span><span>📅 '+fmt(t.due)+'</span><span class="pr '+pc+'">'+pn+'</span></div></div><div class="act"><button data-a="ed" data-id="'+esc(t.id)+'" aria-label="Ubah">✏️</button><button data-a="rm" data-id="'+esc(t.id)+'" aria-label="Hapus">🗑️</button></div></div></div>';
  }).join(""):'<div class="empty"><div>🌈</div><p>Tidak ada tugas di sini.<br>Tekan tombol ＋ untuk menambah.</p></div>';
  openIds.forEach(function(id){var c=Array.from(document.querySelectorAll(".ck")).find(function(x){return x.dataset.id===id});if(c)c.closest(".task").classList.add("open")});
  $("courses").innerHTML=Array.from(new Set(tasks.map(function(t){return t.course}))).map(function(c){return '<option value="'+esc(c)+'">'}).join("");
@@ -220,12 +262,12 @@ $("save").onclick=function(){
  close();
 };
 $("list").onclick=function(e){
- var b=e.target.closest("button");if(!b)return;var id=b.dataset.id,a=b.dataset.a;
+ var b=e.target.closest("button");if(!b){var tk=e.target.closest(".task");if(!tk||sw||e.target.closest(".grip"))return;if(tk.classList.contains("open")){closeAll();return}var ck=tk.querySelector(".ck");if(ck)showDet(ck.dataset.id);return}var id=b.dataset.id,a=b.dataset.a;
  if(a==="tg"){
   var on=!checks[id];if(on)checks[id]=true;else delete checks[id];
-  render();if(on){burst(e.clientX,e.clientY);toast("Beres! Centang ini hanya terlihat olehmu 🔒")}
+  render();if(on){confettiAll();toast("Beres! Centang ini hanya terlihat olehmu 🔒")}
   var nb=Array.from(document.querySelectorAll(".ck")).find(function(x){return x.dataset.id===id});if(nb)nb.classList.add("pop");
-  if(cdoc)cdoc.set({done:checks}).catch(function(){toast("Centang belum tersimpan")});else saveLocal();
+  saveChecks();
  }
  else if(a==="ed")open(id);
  else if(a==="rm")askDel(id);
@@ -252,7 +294,7 @@ $("cfmYes").onclick=function(){
  else{tasks=tasks.filter(function(x){return x.id!==id});saveLocal();render();toast("Tugas dihapus")}
 };
 $("list").addEventListener("pointerdown",function(e){
- if(e.target.closest("button"))return;
+ if(e.target.closest("button,.grip"))return;
  var t=e.target.closest(".task");if(!t)return;
  closeAll(t);cur=t;sx=e.clientX;sy=e.clientY;base=t.classList.contains("open")?OPEN:0;moved=false;
 });
@@ -265,12 +307,123 @@ $("list").addEventListener("pointermove",function(e){
  if(moved)cur.style.transform="translateX("+Math.max(OPEN-30,Math.min(0,base+dx))+"px)";
 });
 function endSwipe(){
- if(cur&&moved){var m=cur.style.transform.match(/-?[\d.]+/),x=m?+m[0]:0;cur.style.transition="";cur.style.transform="";cur.classList.toggle("open",x<OPEN/2)}
+ if(cur&&moved){var m=cur.style.transform.match(/-?[\d.]+/),x=m?+m[0]:0;cur.style.transition="";cur.style.transform="";cur.classList.toggle("open",x<OPEN/2);sw=true;setTimeout(function(){sw=false},350)}
  cur=null;moved=false;
 }
 $("list").addEventListener("pointerup",endSwipe);
 $("list").addEventListener("pointercancel",endSwipe);
 document.addEventListener("pointerdown",function(e){if(!e.target.closest(".sw"))closeAll()});
+var detId=null,sw=false;
+function setCheck(id){var on=!checks[id];if(on)checks[id]=true;else delete checks[id];render();saveChecks();return on}
+function showDet(id){
+ var t=tasks.find(function(x){return x.id===id});if(!t)return;detId=id;
+ var d=new Date(t.due),r=rel(t),dn=done(t);
+ var tgl=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+", pukul "+pad(d.getHours())+"."+pad(d.getMinutes());
+ $("dBody").innerHTML='<span class="badge dbadge" style="--c:'+col(t.course)+'">'+esc(t.course)+'</span><h2>'+esc(t.title)+'</h2>'
+  +'<div class="dd'+(t.desc?'':' nil')+'">'+(t.desc?esc(t.desc):"Belum ada keterangan untuk tugas ini.")+'</div>'
+  +'<div class="dr"><b>Tenggat</b><span>📅 '+tgl+'</span></div>'
+  +'<div class="dr"><b>Sisa waktu</b><span class="due '+r.cls+'" style="flex:none">'+r.txt+'</span></div>'
+  +'<div class="dr"><b>Prioritas</b><span>'+["","🔥 Tinggi","⚡ Sedang","🌿 Santai"][t.prio]+'</span></div>'
+  +'<div class="dr"><b>Statusmu</b><span>'+(dn?"✅ Sudah selesai":"⬜ Belum selesai")+' <small style="color:var(--muted)">(hanya terlihat olehmu)</small></span></div>';
+ $("dTg").textContent=dn?"↩ Batalkan selesai":"✓ Tandai selesai";
+ $("det").classList.add("show");
+}
+function endDet(){$("det").classList.remove("show");detId=null}
+$("dClose").onclick=endDet;
+$("det").onclick=function(e){if(e.target===$("det"))endDet()};
+$("dTg").onclick=function(){var id=detId;if(!id)return;endDet();var on=setCheck(id);if(on){confettiAll();toast("Beres! Centang ini hanya terlihat olehmu 🔒")}};
+$("dEd").onclick=function(){var id=detId;endDet();if(id)open(id)};
+$("dDel").onclick=function(){var id=detId;endDet();if(id)askDel(id)};
+var dg=null;
+function sortTasks(a){
+ if(order.length){var pos={};order.forEach(function(id,i){pos[id]=i});
+  return a.sort(function(x,y){var px=pos[x.id],py=pos[y.id];if(px===undefined&&py===undefined)return done(x)-done(y)||new Date(x.due)-new Date(y.due);if(px===undefined)return -1;if(py===undefined)return 1;return px-py})}
+ return a.sort(function(x,y){return done(x)-done(y)||new Date(x.due)-new Date(y.due)});
+}
+function saveChecks(){if(cdoc)cdoc.set({done:checks,order:order}).catch(function(){toast("Perubahan belum tersimpan")});else saveLocal()}
+function confettiAll(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var c=document.createElement("canvas"),W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ c.width=W*dpr;c.height=H*dpr;c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:150";
+ document.body.appendChild(c);var x=c.getContext("2d");x.scale(dpr,dpr);
+ var cs=["#5b3df5","#e040a0","#12b886","#f59f00","#4dabf7","#ff6b6b","#ffd43b"],P=[],i,left;
+ for(i=0;i<170;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.7,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,s:6+Math.random()*7,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:cs[i%cs.length],k:i%3,w:Math.random()*6.28});
+ for(i=0;i<80;i++){left=i%2===0;P.push({x:left?-5:W+5,y:H*.8,vx:(left?1:-1)*(4+Math.random()*8),vy:-(10+Math.random()*10),s:6+Math.random()*7,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,c:cs[i%cs.length],k:i%3,w:Math.random()*6.28})}
+ var t0=performance.now();
+ (function f(t){
+  var el=t-t0,al=el>3600?Math.max(0,(5000-el)/1400):1,live=false;
+  x.clearRect(0,0,W,H);x.globalAlpha=al;
+  P.forEach(function(p){
+   p.vy=Math.min(p.vy+.13,8);p.vx*=.994;p.w+=.05;p.x+=p.vx+Math.sin(p.w)*.7;p.y+=p.vy;p.r+=p.vr;
+   if(p.y<H+30){live=true;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+    if(p.k===0)x.fillRect(-p.s/2,-p.s*.3,p.s,p.s*.6);else if(p.k===1){x.beginPath();x.arc(0,0,p.s*.4,0,6.283);x.fill()}else{x.beginPath();x.moveTo(0,-p.s*.5);x.lineTo(p.s*.45,p.s*.45);x.lineTo(-p.s*.45,p.s*.45);x.closePath();x.fill()}
+    x.restore()}
+  });
+  if(live&&el<5000)requestAnimationFrame(f);else c.remove();
+ })(t0);
+}
+function dgPlace(){
+ var nodes=Array.from(document.querySelectorAll("#list .sw:not(.dragging), #list .ph"));
+ if(!nodes.length)return;
+ var pi=nodes.indexOf(dg.ph),x=dg.x,y=dg.y,hit=null,i;
+ for(i=0;i<nodes.length;i++){if(nodes[i]===dg.ph)continue;var r=nodes[i].getBoundingClientRect();
+  if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){hit=nodes[i];var mid=r.top+r.height/2;
+   if(i>pi&&y>mid)hit.after(dg.ph);else if(i<pi&&y<mid)hit.before(dg.ph);break}}
+ if(!hit){var f=nodes[0],l=nodes[nodes.length-1],fr=f.getBoundingClientRect(),lr=l.getBoundingClientRect();
+  if(y<fr.top&&f!==dg.ph)f.before(dg.ph);else if(y>lr.bottom&&l!==dg.ph)l.after(dg.ph)}
+}
+function dgLoop(){
+ if(!dg)return;var y=dg.y,h=innerHeight;
+ if(y<90)scrollBy(0,-Math.min(18,(90-y)/4));else if(y>h-90)scrollBy(0,Math.min(18,(y-(h-90))/4));
+ dgPlace();dg.raf=requestAnimationFrame(dgLoop);
+}
+function dgMove(e){if(!dg)return;dg.x=e.clientX;dg.y=e.clientY;dg.el.style.left=(e.clientX-dg.ox)+"px";dg.el.style.top=(e.clientY-dg.oy)+"px"}
+function dgIds(){
+ var ids=[];Array.from(document.querySelectorAll("#list .sw, #list .ph")).forEach(function(n){
+  if(n.classList.contains("ph"))ids.push(dg.id);else if(!n.classList.contains("dragging")){var c=n.querySelector(".ck");if(c)ids.push(c.dataset.id)}});
+ return ids;
+}
+function dgEnd(){
+ if(!dg)return;var d=dg,ids=dgIds();dg=null;
+ cancelAnimationFrame(d.raf);
+ window.removeEventListener("pointermove",dgMove);window.removeEventListener("pointerup",dgEnd);window.removeEventListener("pointercancel",dgEnd);
+ if(ids.join()!==d.orig.join()){
+  var base=sortTasks(tasks.slice()).map(function(t){return t.id}),vis={};
+  ids.forEach(function(i){vis[i]=1});
+  var slots=[];base.forEach(function(id,i){if(vis[id])slots.push(i)});
+  slots.forEach(function(s,k){base[s]=ids[k]});
+  order=base;saveChecks();toast("Urutan diperbarui ↕");
+ }
+ render();
+}
+$("list").addEventListener("pointerdown",function(e){
+ var g=e.target.closest(".grip");if(!g||dg)return;
+ e.preventDefault();closeAll();
+ var el=g.closest(".sw"),r=el.getBoundingClientRect(),ph=document.createElement("div");
+ ph.className="ph";ph.style.height=r.height+"px";el.parentNode.insertBefore(ph,el);
+ el.classList.add("dragging");el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.width=r.width+"px";
+ dg={el:el,ph:ph,ox:e.clientX-r.left,oy:e.clientY-r.top,x:e.clientX,y:e.clientY,id:g.dataset.id,orig:[]};
+ dg.orig=dgIds();
+ window.addEventListener("pointermove",dgMove);window.addEventListener("pointerup",dgEnd);window.addEventListener("pointercancel",dgEnd);
+ dgLoop();
+});
+$("ordReset").onclick=function(){order=[];saveChecks();render();toast("Kembali ke urutan tenggat")};
+var unlockRes,unlockedP=new Promise(function(r){unlockRes=r});
+if(document.documentElement.classList.contains("ok"))unlockRes();
+function tryUnlock(){
+ var v=$("pw").value;
+ if(String(h53(v))===TK_HASH){
+  try{($("pwRem").checked?localStorage:sessionStorage).setItem("tugasku-ok",TK_HASH)}catch(e){}
+  document.documentElement.classList.add("ok");$("pw").value="";$("pwErr").textContent="";unlockRes();
+ }else{
+  $("pwErr").textContent="Password salah, coba lagi.";
+  var b=$("lkBox");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("pw").select();
+ }
+}
+$("lkGo").onclick=tryUnlock;
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
+$("pwEye").onclick=function(){var i=$("pw");i.type=i.type==="password"?"text":"password"};
+if(!document.documentElement.classList.contains("ok"))setTimeout(function(){$("pw").focus()},350);
 loadLocal();head();render();setInterval(render,60000);
 function seedIfEmpty(){
  db.doc("meta/init").get().then(function(m){
@@ -285,6 +438,7 @@ function seedIfEmpty(){
 (async function(){
  var cfg=window.FIREBASE_CONFIG;
  if(!cfg||!cfg.apiKey||cfg.apiKey.indexOf("ISI")===0||!window.firebase)return;
+ await unlockedP;
  try{
   firebase.initializeApp(cfg);
   var cred=await firebase.auth().signInAnonymously();
@@ -298,7 +452,7 @@ function seedIfEmpty(){
    tasks=s.docs.map(function(x){var v=x.data()||{};v.id=x.id;return v});render();
   },function(){clearTimeout(tm);toast("Koneksi data terputus atau tidak diizinkan")});
   cdoc=db.doc("checks/"+uid);
-  cdoc.onSnapshot(function(s){var v=s.exists&&s.data();checks=(v&&v.done)||{};render()});
+  cdoc.onSnapshot(function(s){var v=s.exists&&s.data();checks=(v&&v.done)||{};order=(v&&v.order)||[];render()});
  }catch(e){db=null;cdoc=null;toast("Gagal terhubung ke database, memakai mode lokal")}
 })();
 })();
